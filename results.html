@@ -98,7 +98,7 @@ td.t{white-space:nowrap;color:var(--mut)}
   async function load() {
     $('upd').textContent = 'Обновляю…';
     try {
-      const r = await fetch(CSV + (CSV.includes('?') ? '&' : '?') + 't=' + Date.now());
+      const r = await fetch(CSV + (CSV.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });   // Google says max-age=300: never reuse a copy
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const rows = parse(await r.text());
       const h = rows.shift() || [];
