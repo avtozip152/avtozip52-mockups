@@ -155,7 +155,7 @@ footer{color:var(--mut);font-size:14px;padding-bottom:30px}
 <input id="nm" name="name" autocomplete="name" placeholder="Чтобы знать, чей голос">
 <label for="cm">Что понравилось или нет (по желанию)</label>
 <textarea id="cm" name="comment" placeholder="Например: шапка из 3, первый экран из 12"></textarea>
-<div class="row"><button class="ghost" type="button" id="cancel">Назад</button><button class="go" type="submit" id="send">Отправить</button></div>
+<div class="row"><button class="ghost" type="button" id="copy" hidden>Скопировать голос</button><button class="ghost" type="button" id="cancel">Назад</button><button class="go" type="submit" id="send">Отправить</button></div>
 </div>
 <div class="done" id="done" hidden><div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="#15171b" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
 <h2>Спасибо!</h2><p class="chosen">Голос отправлен. Если передумаете, можно изменить выбор и отправить ещё раз.</p>
@@ -200,12 +200,17 @@ footer{color:var(--mut);font-size:14px;padding-bottom:30px}
   addEventListener('storage', draw);
   addEventListener('pageshow', draw);
   const dlg = $('dlg');
+  let lastText = '';
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(lastText); $('copy').textContent = 'Скопировано'; }
+    catch (e) { $('msg').textContent = lastText; }
+  });
   $('go').addEventListener('click', () => {
     const a = get();
     $('chosen').textContent = '';
     $('chosen').append('Вы выбрали: ');
     const b = document.createElement('b'); b.textContent = label(a); $('chosen').append(b);
-    $('msg').className = 'msg'; $('fbody').hidden = false; $('done').hidden = true;
+    $('msg').className = 'msg'; $('copy').hidden = true; $('copy').textContent = 'Скопировать голос'; $('fbody').hidden = false; $('done').hidden = true;
     try { $('nm').value = localStorage.getItem('avz-name') || $('nm').value; } catch (e) {}
     dlg.showModal();
   });
@@ -216,17 +221,20 @@ footer{color:var(--mut);font-size:14px;padding-bottom:30px}
     const a = get(), btn = $('send');
     btn.disabled = true; btn.textContent = 'Отправляем…';
     try { localStorage.setItem('avz-name', $('nm').value.trim()); } catch (er) {}
+    const data = { _subject: 'Голос за главную: ' + a.join(', '), _template: 'table', 'Имя': $('nm').value.trim() || 'не указано',
+      'Варианты': label(a), 'Номера': a.join(', '), 'Комментарий': $('cm').value.trim() || '—', 'Устройство': innerWidth < 760 ? 'телефон' : 'компьютер' };
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
     try {
-      const r = await fetch(TO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ _subject: 'Голос за главную: ' + a.join(', '), _template: 'table', 'Имя': $('nm').value.trim() || 'не указано',
-          'Варианты': label(a), 'Номера': a.join(', '), 'Комментарий': $('cm').value.trim() || '—', 'Устройство': innerWidth < 760 ? 'телефон' : 'компьютер' }) });
+      // a form-encoded body is a "simple" request: no CORS preflight
+      const r = await fetch(TO, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new URLSearchParams(data), signal: ctl.signal });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || j.success === false || j.success === 'false') throw new Error(j.message || 'HTTP ' + r.status);
       $('fbody').hidden = true; $('done').hidden = false; $('cm').value = '';
     } catch (er) {
-      $('msg').textContent = 'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.';
-      $('msg').className = 'msg err';
-    } finally { btn.disabled = false; btn.textContent = 'Отправить'; }
+      $('msg').textContent = 'Не получилось отправить. Нажмите «Скопировать голос» и пришлите его сообщением тому, кто дал ссылку.';
+      $('msg').className = 'msg err'; $('copy').hidden = false;
+      lastText = 'Мой голос за главную: ' + label(a) + (data['Комментарий'] !== '—' ? '. Комментарий: ' + data['Комментарий'] : '') + (data['Имя'] !== 'не указано' ? '. ' + data['Имя'] : '');
+    } finally { clearTimeout(timer); btn.disabled = false; btn.textContent = 'Отправить'; }
   });
   draw();
 }
