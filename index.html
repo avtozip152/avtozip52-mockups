@@ -38,38 +38,17 @@ h3{margin:0 0 6px;font-size:20px;line-height:1.2;display:flex;gap:10px;align-ite
 .like svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
 .like.on{background:var(--red);border-color:var(--red);color:#fff}
 .like.on svg{fill:currentColor}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);color:#fff;box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+button:focus-visible,a:focus-visible,.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);color:#fff;box-shadow:0 -10px 30px rgba(0,0,0,.2)}
 .bar .w{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
 .sel{flex:1;font-weight:600}
 .sel b{color:var(--y)}
 .sel small{display:block;color:#9ca3af;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.go{height:50px;padding:0 24px;border:0;border-radius:12px;background:var(--y);color:var(--ink);font:800 16px Manrope,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
-.go:disabled{opacity:.45;cursor:not-allowed}
-dialog{border:0;border-radius:20px;padding:0;width:min(520px,calc(100vw - 24px));color:var(--ink)}
-dialog::backdrop{background:rgba(10,11,13,.6)}
-.dl{padding:26px}
-.dl h2{margin:0 0 6px;font-size:26px;line-height:1.1}
-.dl .chosen{margin:0 0 18px;color:var(--mut)}
-.dl .chosen b{color:var(--ink)}
-label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
-input,textarea{width:100%;font:16px Manrope,system-ui,sans-serif;padding:12px 14px;border:2px solid #d9dce2;border-radius:12px;margin:0 0 14px;background:#fff;color:var(--ink)}
-input:focus,textarea:focus{border-color:var(--ink);outline:0}
-textarea{min-height:110px;resize:vertical}
-.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-.ghost{height:50px;padding:0 20px;border:2px solid #d9dce2;border-radius:12px;background:#fff;font:700 16px Manrope,system-ui,sans-serif;cursor:pointer;color:var(--ink)}
-.msg{margin:0 0 14px;padding:12px 14px;border-radius:12px;font-weight:600;display:none}
-.msg.err{display:block;background:#fde8e8;color:#9b1c1c}
-.done{text-align:center;padding:10px 0 4px}
-.done .big{width:64px;height:64px;border-radius:18px;background:var(--y);display:grid;place-items:center;margin:0 auto 14px}
-.done .big svg{width:32px;height:32px}
 footer{color:var(--mut);font-size:14px;padding-bottom:30px}
 @media(max-width:760px){
  .top .w{grid-template-columns:minmax(0,1fr);padding-top:34px;padding-bottom:30px;gap:24px}
  .grid{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:18px}
  .bar .w{gap:10px}
- .go{padding:0 16px}
- .like{margin-left:0;flex:1;justify-content:center}
+  .like{margin-left:0;flex:1;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -78,7 +57,7 @@ footer{color:var(--mut);font-size:14px;padding-bottom:30px}
 <header class="top"><div class="w">
 <div><h1>Какая главная <em>лучше?</em></h1>
 <p>15 вариантов новой главной страницы магазина автозапчастей. У каждого есть версия со словом «Автозапчасти» и с логотипом сайта. Откройте, посмотрите и отметьте все, что понравились.</p></div>
-<ol class="steps"><li><b>1</b>Откройте вариант: на телефоне увидите мобильную версию</li><li><b>2</b>Нажмите «Нравится» на карточке или внизу страницы варианта</li><li><b>3</b>Нажмите «Отправить голос». Можно выбрать несколько</li></ol>
+<ol class="steps"><li><b>1</b>Откройте вариант: на телефоне увидите мобильную версию</li><li><b>2</b>Нажмите «Нравится» на карточке или внизу страницы варианта. Лайк засчитывается сразу</li><li><b>3</b>Можно отметить несколько вариантов, лайк можно и снять</li></ol>
 </div></header>
 <main class="w grid"><article class="card" id="v1">
 <a class="shot" href="1.html"><img src="thumbs/1.png" alt="Вариант 1" width="720" height="450"></a>
@@ -144,99 +123,33 @@ footer{color:var(--mut);font-size:14px;padding-bottom:30px}
 <footer class="w">Макеты: телефоны магазинов показаны заглушками, цены и количество товаров условные.</footer>
 <div class="bar"><div class="w">
 <div class="sel" id="sel">Пока ничего не выбрано<small>Нажмите «Нравится» у вариантов, которые понравились</small></div>
-<button class="go" id="go" type="button" disabled>Отправить голос</button>
 </div></div>
-<dialog id="dlg"><form class="dl" id="frm" method="dialog">
-<div id="fbody">
-<h2>Ваш голос</h2>
-<p class="chosen" id="chosen"></p>
-<div class="msg" id="msg"></div>
-<label for="nm">Как вас зовут</label>
-<input id="nm" name="name" autocomplete="name" placeholder="Чтобы знать, чей голос">
-<label for="cm">Что понравилось или нет (по желанию)</label>
-<textarea id="cm" name="comment" placeholder="Например: шапка из 3, первый экран из 12"></textarea>
-<div class="row"><button class="ghost" type="button" id="copy" hidden>Скопировать голос</button><button class="ghost" type="button" id="cancel">Назад</button><button class="go" type="submit" id="send">Отправить</button></div>
-</div>
-<div class="done" id="done" hidden><div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="#15171b" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-<h2>Спасибо!</h2><p class="chosen">Голос отправлен. Если передумаете, можно изменить выбор и отправить ещё раз.</p>
-<div class="row" style="justify-content:center"><button class="go" type="button" id="close">Готово</button></div></div>
-</form></dialog>
+<script src="vote.js"></script>
 <script>
 {
   const NAMES = {"1": "Светлый", "2": "Фирменный жёлтый", "3": "Тёмная шапка", "4": "«Ваш магазин»", "5": "Поиск в центре", "6": "«Асфальт и 52»", "7": "«Бенто»", "8": "«Чертёж»", "9": "«Как приложение»", "10": "«Швейцарский стиль»", "11": "«Ночной гараж»", "12": "«Три магазина»", "13": "«Схема автомобиля»", "14": "«Гоночные полосы»", "15": "«Сплит-экран»"};
-  const TO = 'https://docs.google.com/forms/d/e/1FAIpQLSdDyR2L03eDV2vnREUxXrFaJq3qqqMn7oc-Mw8ZTj-zstrt5A/formResponse';
-  const F = { name: 'entry.415237271', votes: 'entry.1549026468', comment: 'entry.1667434672', device: 'entry.1947822094' };
-  const K = 'avz-votes';
   const $ = id => document.getElementById(id);
-  const load = () => { try { return JSON.parse(localStorage.getItem(K)) || []; } catch (e) { return []; } };
-  let mem = load();
-  const save = a => { mem = a; try { localStorage.setItem(K, JSON.stringify(a)); } catch (e) {} };
-  const get = () => { const a = load(); return a.length || !mem.length ? a : mem; };
-  const label = a => a.map(n => n + ' — ' + NAMES[n]).join('; ');
   function draw() {
-    const a = get();
+    const a = AVZ.get();
     document.querySelectorAll('.like').forEach(b => {
       const on = a.includes(+b.dataset.n);
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
-      b.querySelector('span').textContent = on ? 'В избранном' : 'Нравится';
+      b.querySelector('span').textContent = on ? 'Нравится ✓' : 'Нравится';
       b.closest('.card').classList.toggle('on', on);
     });
-    const sel = $('sel');
-    sel.textContent = '';
+    const sel = $('sel'); sel.textContent = '';
     if (a.length) {
-      sel.append('Выбрано: ');
+      sel.append('Вам нравятся: ');
       const b = document.createElement('b'); b.textContent = a.join(', '); sel.append(b);
-      const s = document.createElement('small'); s.textContent = label(a); sel.append(s);
+      const s = document.createElement('small'); s.textContent = 'Спасибо, учтено! Можно отметить ещё или снять лайк'; sel.append(s);
     } else {
-      sel.append('Пока ничего не выбрано');
-      const s = document.createElement('small'); s.textContent = 'Нажмите «Нравится» у вариантов, которые понравились'; sel.append(s);
+      sel.append('Пока ничего не отмечено');
+      const s = document.createElement('small'); s.textContent = 'Нажмите «Нравится» у вариантов, которые понравились: лайк засчитается сразу'; sel.append(s);
     }
-    $('go').disabled = !a.length;
   }
-  document.querySelectorAll('.like').forEach(b => b.addEventListener('click', () => {
-    const n = +b.dataset.n; let a = get();
-    a = a.includes(n) ? a.filter(x => x !== n) : a.concat(n).sort((x, y) => x - y);
-    save(a); draw();
-  }));
+  document.querySelectorAll('.like').forEach(b => b.addEventListener('click', () => { AVZ.toggle(+b.dataset.n, NAMES[b.dataset.n]); draw(); }));
   addEventListener('storage', draw);
   addEventListener('pageshow', draw);
-  const dlg = $('dlg');
-  let lastText = '';
-  $('copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(lastText); $('copy').textContent = 'Скопировано'; }
-    catch (e) { $('msg').textContent = lastText; }
-  });
-  $('go').addEventListener('click', () => {
-    const a = get();
-    $('chosen').textContent = '';
-    $('chosen').append('Вы выбрали: ');
-    const b = document.createElement('b'); b.textContent = label(a); $('chosen').append(b);
-    $('msg').className = 'msg'; $('copy').hidden = true; $('copy').textContent = 'Скопировать голос'; $('fbody').hidden = false; $('done').hidden = true;
-    try { $('nm').value = localStorage.getItem('avz-name') || $('nm').value; } catch (e) {}
-    dlg.showModal();
-  });
-  $('cancel').addEventListener('click', () => dlg.close());
-  $('close').addEventListener('click', () => dlg.close());
-  $('frm').addEventListener('submit', async e => {
-    e.preventDefault();
-    const a = get(), btn = $('send');
-    btn.disabled = true; btn.textContent = 'Отправляем…';
-    try { localStorage.setItem('avz-name', $('nm').value.trim()); } catch (er) {}
-    const name = $('nm').value.trim(), comment = $('cm').value.trim();
-    const body = new URLSearchParams();
-    body.set(F.name, name); body.set(F.votes, label(a)); body.set(F.comment, comment);
-    body.set(F.device, innerWidth < 760 ? 'телефон' : 'компьютер');
-    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
-    try {
-      // Google Forms gives no CORS answer: the request is sent "no-cors" and an opaque reply means it went through
-      await fetch(TO, { method: 'POST', mode: 'no-cors', body, signal: ctl.signal });
-      $('fbody').hidden = true; $('done').hidden = false; $('cm').value = '';
-    } catch (er) {
-      $('msg').textContent = 'Не получилось отправить. Нажмите «Скопировать голос» и пришлите его сообщением тому, кто дал ссылку.';
-      $('msg').className = 'msg err'; $('copy').hidden = false;
-      lastText = 'Мой голос за главную: ' + label(a) + (comment ? '. Комментарий: ' + comment : '') + (name ? '. ' + name : '');
-    } finally { clearTimeout(timer); btn.disabled = false; btn.textContent = 'Отправить'; }
-  });
   draw();
 }
 </script>

@@ -294,15 +294,17 @@ h2 .mono { color: #9a7a00; font-weight: 500; }
 <a class="vo" href="./logo/8.html">с логотипом сайта</a>
 <button type="button" id="vbtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.8 0 5.9 3.8 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg><span>Нравится</span></button>
 </div>
+<script src="./vote.js"></script>
 <script>
 {
-  const shot = location.search.includes('shot'); if (shot) document.querySelector('.vb').remove();
-  const N = 8, K = 'avz-votes', btn = document.getElementById('vbtn');
-  const load = () => { try { return JSON.parse(localStorage.getItem(K)) || []; } catch (e) { return []; } };
-  const save = a => { try { localStorage.setItem(K, JSON.stringify(a)); } catch (e) {} };
-  const draw = () => { const on = load().includes(N); btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); btn.lastChild.textContent = on ? 'В избранном' : 'Нравится'; };
-  if (!shot) btn.addEventListener('click', () => { let a = load(); a = a.includes(N) ? a.filter(x => x !== N) : a.concat(N).sort((x, y) => x - y); save(a); draw(); });
-  if (!shot) draw();
+  const shot = location.search.includes('shot'), N = 8, btn = document.getElementById('vbtn');
+  if (shot) document.querySelector('.vb').remove();
+  else {
+    const draw = () => { const on = AVZ.get().includes(N); btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); btn.lastChild.textContent = on ? 'Нравится ✓' : 'Нравится'; };
+    btn.addEventListener('click', () => { AVZ.toggle(N, "«Чертёж»"); draw(); });
+    addEventListener('pageshow', draw);
+    draw();
+  }
 }
 </script>
 </body></html>
