@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Итоги голосования</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd200;--ink:#15171b;--bg:#f2f3f5;--mut:#5b616e;--red:#e5484d;--line:#e3e5e9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,Segoe UI,Arial,sans-serif}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:20px;padding-right:20px}
+.top{background:var(--ink);color:#fff}
+.top .w{padding-top:40px;padding-bottom:36px;display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between}
+h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--y)}
+.top p{margin:10px 0 0;color:#aeb3bd}
+.kpi{display:flex;gap:12px;flex-wrap:wrap}
+.kpi div{background:rgba(255,255,255,.07);border-radius:14px;padding:12px 18px;min-width:120px}
+.kpi b{display:block;font-size:30px;line-height:1.1;color:var(--y)}
+.kpi span{color:#c4c8d0;font-size:14px}
+.btn{height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--y);color:var(--ink);font:800 15px Manrope,system-ui,sans-serif;cursor:pointer}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h2{font-size:24px;margin:36px 0 14px}
+.rank{display:grid;gap:10px}
+.r{display:grid;grid-template-columns:48px 120px minmax(0,1fr) 70px;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:12px 16px}
+.r .num{width:40px;height:40px;border-radius:10px;background:var(--ink);color:var(--y);display:grid;place-items:center;font-weight:800;font-size:18px}
+.r img{width:120px;height:75px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line);display:block}
+.r h3{margin:0 0 6px;font-size:18px;line-height:1.2}
+.r h3 a{text-decoration:none}.r h3 a:hover{text-decoration:underline}
+.bar{height:10px;border-radius:5px;background:var(--bg);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--y);border-radius:5px}
+.r.lead .bar i{background:var(--red)}
+.who{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.who span{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--mut);font-weight:600}
+.cnt{text-align:right;font-size:28px;font-weight:800}
+.r.zero{opacity:.55}
+.scroll{overflow-x:auto;background:#fff;border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.t{white-space:nowrap;color:var(--mut)}
+.note{color:var(--mut);font-size:14px;margin:30px 0 40px}
+.err{display:none;margin-top:20px;background:#fde8e8;color:#9b1c1c;border-radius:12px;padding:12px 16px;font-weight:600}
+@media(max-width:700px){
+ .r{grid-template-columns:40px minmax(0,1fr) 50px;gap:12px}
+ .r img{display:none}
+ .cnt{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+<div><h1>Итоги <em>голосования</em></h1><p id="upd">Загружаю…</p></div>
+<div class="kpi"><div><b id="k1">—</b><span>проголосовали</span></div><div><b id="k2">—</b><span>лайков всего</span></div><div><b id="k3">—</b><span>лидер</span></div></div>
+<button class="btn" id="ref" type="button">Обновить</button>
+</div></header>
+<main class="w">
+<div class="err" id="err"></div>
+<h2>Варианты по лайкам</h2>
+<div class="rank" id="rank"></div>
+<h2>Кто что выбрал</h2>
+<div class="scroll"><table><thead><tr><th>Гость</th><th>Лайки сейчас</th><th>Последнее действие</th><th>Устройство</th><th>Когда</th></tr></thead><tbody id="guests"></tbody></table></div>
+<h2>Последние нажатия</h2>
+<div class="scroll"><table><thead><tr><th>Когда</th><th>Гость</th><th>Действие</th></tr></thead><tbody id="feed"></tbody></table></div>
+<p class="note">Каждый гость учитывается один раз, по последнему нажатию: если лайк поставили и сняли, он не считается. Гость — это браузер на одном устройстве, поэтому один человек с телефона и компьютера будет двумя гостями. Google обновляет опубликованную таблицу примерно раз в 5 минут, страница перечитывает её каждую минуту.</p>
+</main>
+<script>
+{
+  // the sheet's address comes only from the owner's private link (after #), never from this file
+  let CSV = '';
+  try { CSV = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  if (!/^https:\/\/docs\.google\.com\/spreadsheets\//.test(CSV)) CSV = '';
+  const SITE = 'https://avtozip152.github.io/avtozip52-mockups/';
+  const NAMES = {"1": "Светлый", "2": "Фирменный жёлтый", "3": "Тёмная шапка", "4": "«Ваш магазин»", "5": "Поиск в центре", "6": "«Асфальт и 52»", "7": "«Бенто»", "8": "«Чертёж»", "9": "«Как приложение»", "10": "«Швейцарский стиль»", "11": "«Ночной гараж»", "12": "«Три магазина»", "13": "«Схема автомобиля»", "14": "«Гоночные полосы»", "15": "«Сплит-экран»"};
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function parse(t) {
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < t.length; i++) {
+      const c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+      else f += c;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  // "12/24/2026 23:52:46" -> "24.12 23:52"
+  const when = s => { const m = /^(\d+)\/(\d+)\/\d+ (\d+):(\d+)/.exec(s || ''); return m ? `${m[2].padStart(2, '0')}.${m[1].padStart(2, '0')} ${m[3].padStart(2, '0')}:${m[4]}` : s; };
+  const nums = s => (String(s).match(/\d+/g) || []).map(Number).filter(n => NAMES[n]);
+  async function load() {
+    $('upd').textContent = 'Обновляю…';
+    try {
+      const r = await fetch(CSV + (CSV.includes('?') ? '&' : '?') + 't=' + Date.now());
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const rows = parse(await r.text());
+      const h = rows.shift() || [];
+      const T = h.indexOf('Timestamp') >= 0 ? h.indexOf('Timestamp') : 0;
+      const W = h.indexOf('Имя'), V = h.indexOf('Варианты'), C = h.indexOf('Комментарий'), D = h.indexOf('Устройство');
+      if (W < 0 || V < 0) throw new Error('в таблице нет столбцов «Имя» и «Варианты»');
+      const clicks = rows.filter(x => /^Гость \d+$/.test((x[W] || '').trim()));
+      const last = new Map();
+      for (const x of clicks) last.set(x[W].trim(), x);   // rows come in time order: the last one wins
+      const likes = {}, who = {};
+      for (const [g, x] of last) for (const n of nums(x[V])) { likes[n] = (likes[n] || 0) + 1; (who[n] = who[n] || []).push(g); }
+      const order = Object.keys(NAMES).map(Number).sort((a, b) => (likes[b] || 0) - (likes[a] || 0) || a - b);
+      const max = Math.max(1, ...order.map(n => likes[n] || 0));
+      const voters = [...last.values()].filter(x => nums(x[V]).length).length;
+      const total = order.reduce((s, n) => s + (likes[n] || 0), 0);
+      $('k1').textContent = voters; $('k2').textContent = total;
+      $('k3').textContent = total ? order[0] : '—';
+      $('rank').innerHTML = order.map((n, i) => {
+        const c = likes[n] || 0;
+        return `<div class="r${c ? '' : ' zero'}${i === 0 && c ? ' lead' : ''}"><span class="num">${n}</span>
+<a href="${SITE}${n}.html" target="_blank" rel="noopener"><img src="${SITE}thumbs/${n}.png" alt=""></a>
+<div><h3><a href="${SITE}${n}.html" target="_blank" rel="noopener">${esc(NAMES[n])}</a></h3><div class="bar"><i style="width:${(c / max * 100).toFixed(1)}%"></i></div>
+${(who[n] || []).length ? `<div class="who">${who[n].map(g => `<span>${esc(g)}</span>`).join('')}</div>` : ''}</div>
+<div class="cnt">${c}</div></div>`;
+      }).join('');
+      const gl = [...last.entries()].sort((a, b) => clicks.lastIndexOf(b[1]) - clicks.lastIndexOf(a[1]));
+      $('guests').innerHTML = gl.length ? gl.map(([g, x]) => `<tr><td><b>${esc(g)}</b></td><td>${nums(x[V]).map(n => `${n} ${esc(NAMES[n])}`).join('<br>') || '—'}</td><td>${esc(C >= 0 ? x[C] : '')}</td><td>${esc(D >= 0 ? x[D] : '')}</td><td class="t">${esc(when(x[T]))}</td></tr>`).join('')
+        : '<tr><td colspan="5">Пока никто не голосовал</td></tr>';
+      $('feed').innerHTML = clicks.slice(-40).reverse().map(x => `<tr><td class="t">${esc(when(x[T]))}</td><td>${esc(x[W])}</td><td>${esc(C >= 0 ? x[C] : '')}</td></tr>`).join('') || '<tr><td colspan="3">Нажатий пока нет</td></tr>';
+      $('err').style.display = 'none';
+      $('upd').textContent = 'Обновлено в ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) + ' · всего нажатий: ' + clicks.length;
+    } catch (e) {
+      $('err').textContent = 'Не удалось загрузить таблицу: ' + e.message + '. Проверьте интернет и что таблица всё ещё опубликована.';
+      $('err').style.display = 'block';
+      $('upd').textContent = 'Ошибка загрузки';
+    }
+  }
+  $('ref').addEventListener('click', load);
+  if (CSV) { load(); setInterval(load, 60000); }
+  else { $('upd').textContent = 'Откройте эту страницу по личной ссылке'; document.querySelector('main').hidden = true; }
+}
+</script>
+</body>
+</html>
