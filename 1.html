@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вариант 1 — Светлый</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root {
+  --y: #ffd200; --y-d: #f2c200; --y-soft: #fff7cc;
+  --ink: #15171b; --text: #1d2129; --muted: #6b7280; --line: #e5e7eb; --ok: #16a34a;
+  --sh: 0 1px 2px rgba(16,24,40,.04), 0 4px 14px rgba(16,24,40,.06);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: Manrope, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--text); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+svg.i { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sp { flex: 1; }
+.ph { background: repeating-linear-gradient(45deg, #fff2a8, #fff2a8 6px, #fff8d6 6px, #fff8d6 12px); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+h2 { font-size: 24px; letter-spacing: -.4px; margin: 0; font-weight: 800; }
+
+/* logo (placeholder) */
+.logo { display: flex; align-items: center; gap: 10px; flex: none; }
+.logo .mark { width: 44px; height: 44px; border-radius: 12px; background: var(--y); color: var(--ink); display: grid; place-items: center; font-weight: 800; font-size: 16px; }
+.logo .lt { display: flex; flex-direction: column; line-height: 1.15; }
+.logo .lt b { font-size: 18px; font-weight: 800; letter-spacing: -.3px; }
+.logo small { font-size: 11.5px; color: var(--muted); }
+
+/* header parts */
+.catbtn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px; border-radius: 12px; font-weight: 700; flex: none; }
+.search { flex: 1; display: flex; height: 48px; overflow: hidden; min-width: 0; }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 0 16px; font: inherit; background: transparent; }
+.search button { border: 0; font: inherit; font-weight: 700; display: flex; align-items: center; gap: 8px; padding: 0 20px; cursor: pointer; }
+.acts { display: flex; gap: 2px; flex: none; }
+.ib { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 10px; border-radius: 10px; font-size: 12px; color: var(--muted); min-width: 44px; }
+.ib:hover { background: rgba(0,0,0,.05); }
+.ib svg { width: 24px; height: 24px; color: var(--text); }
+.ib em { position: absolute; top: 2px; right: 8px; font-style: normal; background: var(--y); color: var(--ink); font-weight: 800; font-size: 11px; min-width: 18px; height: 18px; border-radius: 9px; display: grid; place-items: center; padding: 0 5px; }
+.show-m { display: none !important; }
+
+/* section heads, chips, buttons */
+.ph2 { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.ph2.sm { margin: 24px 0 14px; }
+.ph2.sm h2 { font-size: 19px; }
+.ph2 a { white-space: nowrap; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.ph2 a:hover { text-decoration: underline; text-decoration-color: var(--y); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.chip { display: inline-block; border: 1px solid var(--line); background: #fff; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+.chip:hover { border-color: var(--ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 10px; border: 0; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.btn-y { background: var(--y); color: var(--ink); }
+.btn-y:hover { background: var(--y-d); }
+.btn-k { background: var(--ink); color: #fff; }
+.btn-o { height: 40px; font-size: 14px; padding: 0 14px; border: 1px solid var(--line); background: #fff; color: var(--text); }
+.btn-o:hover { border-color: var(--ink); }
+
+/* models */
+.models { display: grid; grid-template-columns: 1.2fr .8fr 1.6fr; gap: 28px; }
+.mh { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .7px; color: var(--muted); margin-bottom: 10px; }
+.ml { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.ml a { font-weight: 600; border-bottom: 1px solid #d6d9de; line-height: 1.6; }
+.ml a:hover { border-color: var(--ink); }
+
+/* stores */
+.store .tag { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+.store b { font-size: 19px; letter-spacing: -.3px; }
+.store .row { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.store .row svg { width: 17px; height: 17px; color: var(--muted); }
+.store .open { color: var(--ok); font-weight: 700; }
+.store .acts { gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+
+/* why */
+.why-i b { display: block; font-size: 16px; margin-bottom: 2px; }
+.why-i p { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* seo */
+.seo h2 { font-size: 19px; margin-bottom: 8px; }
+.seo p { margin: 0; font-size: 14.5px; color: #4b5160; }
+.seo .more { font-weight: 700; color: var(--text); border-bottom: 2px solid var(--y); }
+
+/* footer */
+.f { background: var(--ink); color: #9ca3af; margin-top: 56px; padding: 44px 0 26px; font-size: 14px; }
+.f .cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 30px; }
+.f h4 { color: #fff; margin: 0 0 12px; font-size: 15px; }
+.f .cols a { display: block; padding: 3px 0; }
+.f .cols a:hover { color: #fff; }
+.f .logo { display: flex; margin-bottom: 14px; }
+.f .logo .lt b { color: #fff; }
+.f .logo .mark { background: var(--y); color: var(--ink); }
+.f .ph { color: var(--ink); }
+.f .bottom { border-top: 1px solid #262a31; margin-top: 30px; padding-top: 18px; display: flex; justify-content: space-between; font-size: 13px; }
+
+/* phone: bottom tab bar */
+.tabbar { display: none; }
+@media (max-width: 760px) {
+  body { font-size: 14.5px; padding-bottom: 64px; }
+  .wrap { padding: 0 16px; }
+  .hide-m { display: none !important; }
+  .show-m { display: flex !important; }
+  .logo .mark { width: 38px; height: 38px; font-size: 14px; }
+  .logo .lt b { font-size: 16px; }
+  .logo small { display: none; }
+  .acts { margin-left: auto; }
+  .ib { padding: 6px 8px; }
+  .ib span { display: none; }
+  .search { order: 5; flex: 1 0 100%; height: 46px; }
+  .search button { padding: 0 14px; }
+  .search button span { display: none; }
+  h2 { font-size: 20px; }
+  .models { grid-template-columns: 1fr; gap: 18px; }
+  .f .cols { grid-template-columns: 1fr 1fr; }
+  .f .bottom { flex-direction: column; gap: 6px; }
+  .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: #fff; border-top: 1px solid var(--line); padding: 6px 0 8px; }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--muted); }
+  .tabbar a.on { color: var(--ink); }
+}
+
+/* header menu (search lives in the catalog, as on the old site) */
+.hnav { flex: 1; display: flex; gap: 2px; justify-content: center; font-weight: 600; font-size: 15px; }
+.hnav a { padding: 8px 12px; border-radius: 10px; }
+.hnav a:hover { background: rgba(0,0,0,.05); }
+/* hero actions instead of a search box */
+.ctarow { display: flex; gap: 10px; flex-wrap: wrap; }
+.ctarow.center { justify-content: center; }
+.btn.big { height: 54px; padding: 0 26px; font-size: 16px; border-radius: 12px; }
+.btn-line { background: transparent; color: inherit; border: 1.5px solid currentColor; }
+.btn-line:hover { background: rgba(127,127,127,.12); }
+@media (max-width: 760px) { .btn.big { flex: 1 1 100%; } }
+
+body { background: #f0f1f3; }
+.util { font-size: 13px; color: #5b616e; }
+.util .wrap { display: flex; gap: 22px; align-items: center; height: 36px; }
+.util span { display: inline-flex; align-items: center; gap: 6px; }
+.util svg { width: 15px; height: 15px; }
+.util a { font-weight: 600; color: var(--text); }
+.hd { background: #fff; border-radius: 0 0 18px 18px; max-width: 1240px; margin: 0 auto; box-shadow: var(--sh); position: sticky; top: 0; z-index: 9; }
+.hd .wrap { display: flex; align-items: center; gap: 16px; height: 76px; }
+.catbtn { background: var(--y); color: var(--ink); }
+.search { background: #f0f1f3; border-radius: 12px; }
+.search input { background: transparent; }
+.search button { background: var(--y); color: var(--ink); border-radius: 10px; margin: 4px; }
+.h1 { font-size: 26px; text-align: center; margin: 30px 0 22px; letter-spacing: -.5px; }
+.h1 span { color: var(--muted); font-weight: 600; font-size: 18px; }
+.panel { background: #fff; border-radius: 18px; padding: 24px; box-shadow: var(--sh); margin-bottom: 18px; }
+.tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.tiles.t4 { grid-template-columns: repeat(4, 1fr); }
+.tile { background: #f6f7f9; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 6px; transition: background .15s, transform .15s; }
+.tile:hover { background: var(--y-soft); transform: translateY(-2px); }
+.tile .ic { width: 46px; height: 46px; border-radius: 12px; background: #fff; display: grid; place-items: center; color: #9a7a00; margin-bottom: 6px; }
+.tile .ic svg { width: 26px; height: 26px; }
+.tile b { font-size: 15.5px; line-height: 1.25; }
+.tile .n { font-size: 13px; color: var(--muted); }
+.ptiles { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; }
+.ptile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; font-weight: 600; font-size: 13.5px; padding: 14px 6px; border-radius: 14px; }
+.ptile:hover { background: #f6f7f9; }
+.ptile .ic { width: 64px; height: 64px; border-radius: 50%; background: var(--y); display: grid; place-items: center; color: var(--ink); }
+.ptile .ic svg { width: 30px; height: 30px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+.duo .panel { margin: 0; }
+.dark { background: var(--ink); color: #fff; border-radius: 18px; padding: 26px; }
+.dark h3 { margin: 0 0 6px; font-size: 22px; }
+.dark p { color: #b9bdc5; margin: 0 0 18px; }
+.hform { display: flex; gap: 10px; }
+.hform input { flex: 1; height: 48px; border: 0; border-radius: 10px; padding: 0 14px; font: inherit; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stats div { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.stats b { display: block; font-size: 20px; }
+.stats span { color: var(--muted); font-size: 13.5px; }
+.stores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.store { background: #f6f7f9; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+@media (max-width: 760px) {
+  .util { display: none; }
+  .hd { border-radius: 0; }
+  .hd .wrap { flex-wrap: wrap; height: auto; padding: 10px 16px 12px; gap: 10px; }
+  .h1 { font-size: 21px; text-align: left; margin: 18px 0 14px; }
+  .h1 span { display: block; font-size: 15px; }
+  .panel { padding: 16px; border-radius: 16px; margin-bottom: 12px; }
+  .tiles, .tiles.t4 { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tile { padding: 12px; }
+  .ptiles { grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .ptile { font-size: 12px; padding: 8px 2px; gap: 6px; }
+  .ptile .ic { width: 52px; height: 52px; }
+  .duo { grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+  .hform { flex-direction: column; }
+  .stores { grid-template-columns: 1fr; }
+}
+
+.lg-text .lt b { font-size: 22px; font-weight: 800; letter-spacing: -.7px; line-height: 1; }
+.lg-text small { font-size: 11.5px; margin-top: 3px; letter-spacing: .1px; }
+@media (max-width: 760px) { .lg-text .lt b { font-size: 19px; } .lg-text small { display: none; } }
+</style></head><body><svg width="0" height="0" style="position:absolute">
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.4 11.4a1.6 1.6 0 0 0 1.6 1.3h8.8a1.6 1.6 0 0 0 1.6-1.2L21.3 7H6"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="car" viewBox="0 0 24 24"><path d="M5 16h14M3 16v-3l2-5a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 8l2 5v3a1 1 0 0 1-1 1h-1M3 16a1 1 0 0 0 1 1h1"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="store" viewBox="0 0 24 24"><path d="M3 9 4.5 4h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></symbol>
+  <symbol id="years" viewBox="0 0 24 24"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></symbol>
+  <!-- category icons -->
+  <symbol id="c-engine" viewBox="0 0 24 24"><path d="M4 10v6M4 13h2M6 9h3V7h6v2h2l2 2h2v6h-2l-2 2H8l-2-2V9z"/></symbol>
+  <symbol id="c-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></symbol>
+  <symbol id="c-brake" viewBox="0 0 24 24"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="2.5"/><path d="M15 4.5a9 9 0 0 1 5 6"/></symbol>
+  <symbol id="c-filter" viewBox="0 0 24 24"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></symbol>
+  <symbol id="c-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="c-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="c-body" viewBox="0 0 24 24"><path d="M3 15v-3l3-5h9l4 5h2v3M3 15h18M3 15v2h3M21 15v2h-3"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></symbol>
+  <symbol id="c-gear" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v10M12 7v10M18 7v5H6"/></symbol>
+  <symbol id="c-fuel" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></symbol>
+  <symbol id="c-oil" viewBox="0 0 24 24"><path d="M3 9h4l2-2h6l4 4 2-1-3 5h-7l-1 2H4z"/><path d="M20 16s1 1.5 1 2.3a1 1 0 0 1-2 0c0-.8 1-2.3 1-2.3"/></symbol>
+  <symbol id="c-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10"/></symbol>
+  <symbol id="c-seat" viewBox="0 0 24 24"><path d="M8 3h5a2 2 0 0 1 2 2l-1 8h3a2 2 0 0 1 2 2v2H7l-1-12a2 2 0 0 1 2-2zM9 17v4M17 17v4"/></symbol>
+  <symbol id="c-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-2 2-1.3-1.3a4 4 0 0 1-5-5L5 16.4a1.5 1.5 0 0 0 2.1 2.1l7.6-7.6"/></symbol>
+  <symbol id="c-nut" viewBox="0 0 24 24"><path d="m12 2 8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+</svg>
+
+<div class="util"><div class="wrap"><span><svg class="i"><use href="#pin"/></svg>Нижний Новгород</span><span>Пн–Пт 8:00–20:00 · Сб 8:00–18:00 · Вс 9:00–17:00</span><span class="sp"></span><span class="ph">8 (831) ___-__-__</span><a href="#">Проверить заказ</a></div></div>
+<header class="hd"><div class="wrap"><a class="logo lg-text" href="/" aria-label="Автозапчасти — на главную"><span class="lt"><b>Автозапчасти</b><small>для иномарок и отечественных авто</small></span></a><a class="catbtn hide-m" href="/catalog"><svg class="i"><use href="#grid"/></svg>Каталог</a><form class="search" role="search" onsubmit="return false"><input placeholder="Артикул или название — например, колодки 2110" aria-label="Поиск по артикулу или названию">
+<button><svg class="i"><use href="#search"/></svg><span>Найти</span></button></form><div class="acts"><a class="ib hide-m" href="#"><svg class="i"><use href="#box"/></svg><span>Заказ</span></a>
+<a class="ib" href="#"><svg class="i"><use href="#cart"/></svg><em>2</em><span>Корзина</span></a><a class="ib show-m" href="#" aria-label="Меню"><svg class="i"><use href="#menu"/></svg></a></div></div></header>
+<main class="wrap">
+<h1 class="h1">Автозапчасти в Нижнем Новгороде <span>— 3 магазина, 32&nbsp;700+ товаров в наличии</span></h1>
+<section class="panel"><div class="ph2"><h2>Запчасти</h2><a href="/catalog">Весь каталог <svg class="i"><use href="#arrow"/></svg></a></div>
+<div class="tiles"><a class="tile" href="/catalog/dvigatel"><span class="ic"><svg class="i"><use href="#c-engine"/></svg></span><b>Двигатель</b><span class="n">4 538 товаров</span></a><a class="tile" href="/catalog/podveska"><span class="ic"><svg class="i"><use href="#c-wheel"/></svg></span><b>Подвеска и рулевое</b><span class="n">2 592 товара</span></a><a class="tile" href="/catalog/tormoza"><span class="ic"><svg class="i"><use href="#c-brake"/></svg></span><b>Тормозная система</b><span class="n">1 561 товар</span></a><a class="tile" href="/catalog/filtry"><span class="ic"><svg class="i"><use href="#c-filter"/></svg></span><b>Фильтры</b><span class="n">1 133 товара</span></a><a class="tile" href="/catalog/elektrika"><span class="ic"><svg class="i"><use href="#c-bolt"/></svg></span><b>Электрика</b><span class="n">3 154 товара</span></a><a class="tile" href="/catalog/svet"><span class="ic"><svg class="i"><use href="#c-bulb"/></svg></span><b>Свет и оптика</b><span class="n">1 865 товаров</span></a><a class="tile" href="/catalog/kuzov"><span class="ic"><svg class="i"><use href="#c-body"/></svg></span><b>Кузов</b><span class="n">5 678 товаров</span></a><a class="tile" href="/catalog/transmissiya"><span class="ic"><svg class="i"><use href="#c-gear"/></svg></span><b>Трансмиссия</b><span class="n">1 382 товара</span></a><a class="tile" href="/catalog/toplivo-i-vyhlop"><span class="ic"><svg class="i"><use href="#c-fuel"/></svg></span><b>Топливо и выхлоп</b><span class="n">1 196 товаров</span></a><a class="tile" href="/catalog/masla"><span class="ic"><svg class="i"><use href="#c-oil"/></svg></span><b>Масла и жидкости</b><span class="n">1 158 товаров</span></a></div>
+<div class="ph2 sm"><h2>Товары для авто</h2></div><div class="tiles t4"><a class="tile" href="/catalog/avtohimiya"><span class="ic"><svg class="i"><use href="#c-flask"/></svg></span><b>Автохимия</b><span class="n">1 150 товаров</span></a><a class="tile" href="/catalog/salon"><span class="ic"><svg class="i"><use href="#c-seat"/></svg></span><b>Салон и аксессуары</b><span class="n">3 160 товаров</span></a><a class="tile" href="/catalog/instrument"><span class="ic"><svg class="i"><use href="#c-wrench"/></svg></span><b>Инструмент</b><span class="n">1 519 товаров</span></a><a class="tile" href="/catalog/krepezh"><span class="ic"><svg class="i"><use href="#c-nut"/></svg></span><b>Крепёж и уплотнения</b><span class="n">1 752 товара</span></a></div></section>
+<section class="panel"><div class="ph2"><h2>Часто покупают</h2></div><div class="ptiles"><a class="ptile" href="/catalog/masla/motornye"><span class="ic"><svg class="i"><use href="#c-oil"/></svg></span><span>Моторные масла</span></a><a class="ptile" href="/catalog/filtry/maslyanye"><span class="ic"><svg class="i"><use href="#c-filter"/></svg></span><span>Масляные фильтры</span></a><a class="ptile" href="/catalog/tormoza/kolodki-i-diski"><span class="ic"><svg class="i"><use href="#c-brake"/></svg></span><span>Колодки и диски</span></a><a class="ptile" href="/catalog/elektrika/akb-i-generatory"><span class="ic"><svg class="i"><use href="#c-bolt"/></svg></span><span>АКБ</span></a><a class="ptile" href="/catalog/svet/lampy"><span class="ic"><svg class="i"><use href="#c-bulb"/></svg></span><span>Лампы</span></a><a class="ptile" href="/catalog/kuzov/stekla-i-zerkala"><span class="ic"><svg class="i"><use href="#c-body"/></svg></span><span>Щётки стеклоочистителя</span></a><a class="ptile" href="/catalog/filtry/vozdushnye"><span class="ic"><svg class="i"><use href="#c-filter"/></svg></span><span>Воздушные фильтры</span></a><a class="ptile" href="/catalog/podveska/amortizatory"><span class="ic"><svg class="i"><use href="#c-wheel"/></svg></span><span>Амортизаторы</span></a></div></section>
+<section class="duo">
+<div class="dark"><h3>Не нашли нужную деталь?</h3><p>Оставьте телефон — продавец подберёт запчасть по марке, модели или VIN и перезвонит.</p><form class="hform" onsubmit="return false"><input placeholder="+7 (___) ___-__-__" aria-label="Телефон">
+<button class="btn btn-y">Перезвоните мне</button></form></div>
+<div class="panel stats"><div><b>22 года</b><span>работаем в Нижнем Новгороде</span></div><div><b>3 магазина</b><span>Коминтерна и Рябцева</span></div>
+<div><b>32&nbsp;700+</b><span>товаров в наличии</span></div><div><b>Самовывоз</b><span>из удобного магазина</span></div></div></section>
+<section class="panel"><div class="ph2"><h2>Запчасти для вашей модели</h2></div><div class="models"><div class="mcol"><div class="mh">ВАЗ, Лада</div><div class="ml"><a href="/catalog/avto/vaz-2101-2107">ВАЗ 2101–2107</a><a href="/catalog/avto/vaz-2108-2115">ВАЗ 2108–2115</a><a href="/catalog/avto/vaz-2110-2112">ВАЗ 2110–2112</a><a href="/catalog/avto/lada-priora">Приора</a><a href="/catalog/avto/lada-kalina">Калина</a><a href="/catalog/avto/lada-granta">Гранта</a><a href="/catalog/avto/lada-vesta">Веста</a><a href="/catalog/avto/lada-largus">Ларгус</a><a href="/catalog/avto/niva-4x4">Нива 4x4</a><a href="/catalog/avto/chevrolet-niva">Шевроле Нива</a><a href="/catalog/avto/oka">Ока</a></div></div><div class="mcol"><div class="mh">ГАЗ, УАЗ, Москвич</div><div class="ml"><a href="/catalog/avto/gazel">ГАЗель, Соболь</a><a href="/catalog/avto/volga">Волга</a><a href="/catalog/avto/uaz">УАЗ</a><a href="/catalog/avto/moskvich">Москвич</a></div></div><div class="mcol"><div class="mh">Иномарки</div><div class="ml"><a href="/catalog/avto/renault">Renault</a><a href="/catalog/avto/hyundai">Hyundai</a><a href="/catalog/avto/kia">Kia</a><a href="/catalog/avto/chevrolet">Chevrolet</a><a href="/catalog/avto/daewoo">Daewoo</a><a href="/catalog/avto/ford">Ford</a><a href="/catalog/avto/volkswagen">Volkswagen</a><a href="/catalog/avto/skoda">Skoda</a><a href="/catalog/avto/toyota">Toyota</a><a href="/catalog/avto/nissan">Nissan</a><a href="/catalog/avto/mitsubishi">Mitsubishi</a><a href="/catalog/avto/opel">Opel</a><a href="/catalog/avto/mazda">Mazda</a><a href="/catalog/avto/chery">Chery</a></div></div></div></section>
+<section class="panel"><div class="ph2"><h2>Наши магазины</h2><a href="#">На карте <svg class="i"><use href="#arrow"/></svg></a></div><div class="stores"><div class="store"><span class="tag">Магазин</span><b>ул. Коминтерна, 256</b>
+<div class="row"><svg class="i"><use href="#clock"/></svg><span><span class="open">Открыто</span> · до 20:00</span></div>
+<div class="row"><svg class="i"><use href="#phone"/></svg><span class="ph">8 (831) ___-__-__</span></div>
+<div class="acts"><a class="btn btn-o" href="#"><svg class="i"><use href="#pin"/></svg>Маршрут</a><a class="btn btn-o" href="#"><svg class="i"><use href="#phone"/></svg>Позвонить</a></div></div><div class="store"><span class="tag">Магазин</span><b>ул. Рябцева, 31</b>
+<div class="row"><svg class="i"><use href="#clock"/></svg><span><span class="open">Открыто</span> · до 20:00</span></div>
+<div class="row"><svg class="i"><use href="#phone"/></svg><span class="ph">8 (831) ___-__-__</span></div>
+<div class="acts"><a class="btn btn-o" href="#"><svg class="i"><use href="#pin"/></svg>Маршрут</a><a class="btn btn-o" href="#"><svg class="i"><use href="#phone"/></svg>Позвонить</a></div></div><div class="store"><span class="tag">Магазин</span><b>ул. Рябцева, 15</b>
+<div class="row"><svg class="i"><use href="#clock"/></svg><span><span class="open">Открыто</span> · до 20:00</span></div>
+<div class="row"><svg class="i"><use href="#phone"/></svg><span class="ph">8 (831) ___-__-__</span></div>
+<div class="acts"><a class="btn btn-o" href="#"><svg class="i"><use href="#pin"/></svg>Маршрут</a><a class="btn btn-o" href="#"><svg class="i"><use href="#phone"/></svg>Позвонить</a></div></div></div></section>
+<section class="panel seo"><h2>Магазин автозапчастей в Нижнем Новгороде</h2>
+<p>Запчасти для отечественных автомобилей — ВАЗ, ГАЗ, УАЗ, Москвич — и для иномарок. Три магазина в городе: Коминтерна, 256, Рябцева, 31 и Рябцева, 15.
+Наличие и цены на сайте — по каждому магазину… <a class="more" href="#">Читать полностью</a></p></section>
+</main><footer class="f"><div class="wrap"><div class="cols">
+<div><a class="logo lg-text" href="/"><span class="lt"><b>Автозапчасти</b><small>для иномарок и отечественных авто</small></span></a><p>Пн–Пт 8:00–20:00<br>Сб 8:00–18:00<br>Вс 9:00–17:00</p><p><span class="ph">8 (831) ___-__-__</span></p></div>
+<div><h4>Каталог</h4><a href="/catalog/dvigatel">Двигатель</a><a href="/catalog/podveska">Подвеска и рулевое</a><a href="/catalog/tormoza">Тормозная система</a><a href="/catalog/filtry">Фильтры</a><a href="/catalog/elektrika">Электрика</a><a href="/catalog/svet">Свет и оптика</a><a href="/catalog">Весь каталог</a></div>
+<div><h4>Покупателям</h4><a href="#">Проверить заказ</a><a href="#">Акции</a><a href="#">Статьи</a><a href="#">Новости</a><a href="#">Обратная связь</a></div>
+<div><h4>Магазины</h4><a href="#">Коминтерна, 256</a><a href="#">Рябцева, 31</a><a href="#">Рябцева, 15</a></div></div>
+<div class="bottom"><span>© avtozip52.ru</span><span>Магазины автозапчастей в Нижнем Новгороде</span></div></div></footer><nav class="tabbar" aria-label="Быстрые ссылки">
+<a class="on" href="#"><svg class="i"><use href="#home"/></svg>Главная</a><a href="/catalog"><svg class="i"><use href="#grid"/></svg>Каталог</a>
+<a href="#"><svg class="i"><use href="#cart"/></svg><span>Корзина</span></a><a href="#"><svg class="i"><use href="#phone"/></svg>Позвонить</a></nav><style>
+.vb{position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:6px;padding:6px;background:#15171b;color:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);font:600 14px/1.2 Manrope,system-ui,sans-serif;max-width:calc(100vw - 32px)}
+.vb .vn{padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vb .vn b{color:#ffd200}
+.vb a,.vb button{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;border:0;font:inherit;cursor:pointer;text-decoration:none;color:#fff;background:rgba(255,255,255,.1);white-space:nowrap}
+.vb a:hover{background:rgba(255,255,255,.18)}
+.vb button{background:#ffd200;color:#15171b}
+.vb button.on{background:#e5484d;color:#fff}
+.vb svg{width:18px;height:18px;flex:none}
+.vb button:focus-visible,.vb a:focus-visible{outline:2px solid #ffd200;outline-offset:2px}
+@media(max-width:760px){.vb{left:8px;right:8px;bottom:72px;max-width:none}.vb .vn{flex:1}.vb .vo{display:none}}
+</style>
+<div class="vb" role="region" aria-label="Голосование">
+<a href="./index.html" title="Все варианты" aria-label="Все варианты"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></a>
+<span class="vn">Вариант <b>1</b> · Светлый</span>
+<a class="vo" href="./logo/1.html">с логотипом сайта</a>
+<button type="button" id="vbtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.8 0 5.9 3.8 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg><span>Нравится</span></button>
+</div>
+<script>
+{
+  const shot = location.search.includes('shot'); if (shot) document.querySelector('.vb').remove();
+  const N = 1, K = 'avz-votes', btn = document.getElementById('vbtn');
+  const load = () => { try { return JSON.parse(localStorage.getItem(K)) || []; } catch (e) { return []; } };
+  const save = a => { try { localStorage.setItem(K, JSON.stringify(a)); } catch (e) {} };
+  const draw = () => { const on = load().includes(N); btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); btn.lastChild.textContent = on ? 'В избранном' : 'Нравится'; };
+  if (!shot) btn.addEventListener('click', () => { let a = load(); a = a.includes(N) ? a.filter(x => x !== N) : a.concat(N).sort((x, y) => x - y); save(a); draw(); });
+  if (!shot) draw();
+}
+</script>
+</body></html>
